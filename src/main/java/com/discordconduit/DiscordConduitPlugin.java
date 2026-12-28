@@ -10,6 +10,8 @@ import com.discordconduit.gui.GuiManager;
 import com.discordconduit.link.LinkManager;
 import com.discordconduit.listener.MinecraftEventListener;
 import com.discordconduit.security.PermissionService;
+import org.bstats.bukkit.Metrics;
+import org.bstats.charts.SimplePie;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -17,6 +19,9 @@ import org.bukkit.plugin.java.JavaPlugin;
  * Main entrypoint for the standalone DiscordConduit plugin.
  */
 public class DiscordConduitPlugin extends JavaPlugin {
+
+    // Replace 0 with your numeric bStats plugin ID from https://bstats.org/ (or set bstats.plugin-id in config.yml)
+    private static final int DEFAULT_BSTATS_PLUGIN_ID = 0;
 
     private DiscordBotManager botManager;
 
@@ -45,7 +50,22 @@ public class DiscordConduitPlugin extends JavaPlugin {
         }
 
         botManager.connect();
+        setupMetrics(config);
         getLogger().info("DiscordConduit enabled!");
+    }
+
+    private void setupMetrics(BridgeConfig config) {
+        if (!config.isBstatsEnabled()) return;
+        int pluginId = config.getBstatsPluginId() > 0 ? config.getBstatsPluginId() : DEFAULT_BSTATS_PLUGIN_ID;
+        if (pluginId <= 0) return;
+
+        Metrics metrics = new Metrics(this, pluginId);
+        metrics.addCustomChart(new SimplePie("bot_connected", () ->
+                botManager != null && botManager.isConnected() ? "Connected" : "Disconnected"));
+        metrics.addCustomChart(new SimplePie("console_enabled", () ->
+                config.isFeatureEnabled("console-enabled", true) ? "Enabled" : "Disabled"));
+        metrics.addCustomChart(new SimplePie("chat_enabled", () ->
+                config.isFeatureEnabled("chat-enabled", true) ? "Enabled" : "Disabled"));
     }
 
     @Override

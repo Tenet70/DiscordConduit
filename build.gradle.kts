@@ -19,6 +19,7 @@ dependencies {
         exclude(module = "opus-java")
         exclude(module = "tink")
     }
+    implementation("org.bstats:bstats-bukkit:3.1.0")
 }
 
 java {
@@ -52,6 +53,7 @@ tasks {
         archiveClassifier.set("")
 
         relocate("net.dv8tion.jda", "com.discordconduit.libs.jda")
+        relocate("org.bstats", "com.discordconduit.libs.bstats")
         relocate("okhttp3", "com.discordconduit.libs.okhttp3")
         relocate("okio", "com.discordconduit.libs.okio")
         relocate("com.neovisionaries.ws", "com.discordconduit.libs.ws")

@@ -47,3 +47,8 @@ permissions:
     - "lp"
     - "luckperms"
     - "save-all"
+
+bstats:
+  enabled: true
+  # Register your plugin at https://bstats.org/ and set your numeric plugin ID here
+  plugin-id: 0

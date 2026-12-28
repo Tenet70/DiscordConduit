@@ -148,4 +148,12 @@ public class BridgeConfig {
     public List<String> getDestructiveCommands() {
         return cfg.getStringList("permissions.destructive-commands");
     }
+
+    public boolean isBstatsEnabled() {
+        return cfg.getBoolean("bstats.enabled", true);
+    }
+
+    public int getBstatsPluginId() {
+        return cfg.getInt("bstats.plugin-id", 0);
+    }
 }
