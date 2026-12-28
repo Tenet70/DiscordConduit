@@ -1,7 +1,7 @@
-package com.cordspan.command;
+package com.discordconduit.command;
 
-import com.cordspan.link.LinkManager;
-import com.cordspan.util.MsgUtil;
+import com.discordconduit.link.LinkManager;
+import com.discordconduit.util.MsgUtil;
 import org.bukkit.ChatColor;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;

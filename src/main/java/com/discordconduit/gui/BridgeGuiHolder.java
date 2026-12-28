@@ -1,10 +1,10 @@
-package com.cordspan.gui;
+package com.discordconduit.gui;
 
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
 
 /**
- * Custom InventoryHolder identifying CordSpan GUI pages.
+ * Custom InventoryHolder identifying DiscordConduit GUI pages.
  */
 public class BridgeGuiHolder implements InventoryHolder {
 

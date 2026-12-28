@@ -1,1 +1,1 @@
-rootProject.name = "CordSpan"
+rootProject.name = "DiscordConduit"

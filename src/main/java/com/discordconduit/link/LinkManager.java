@@ -1,4 +1,4 @@
-package com.cordspan.link;
+package com.discordconduit.link;
 
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;

@@ -1,8 +1,8 @@
-package com.cordspan.listener;
+package com.discordconduit.listener;
 
-import com.cordspan.config.BridgeConfig;
-import com.cordspan.discord.DiscordBotManager;
-import com.cordspan.gui.ChatPromptListener;
+import com.discordconduit.config.BridgeConfig;
+import com.discordconduit.discord.DiscordBotManager;
+import com.discordconduit.gui.ChatPromptListener;
 import net.dv8tion.jda.api.EmbedBuilder;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;

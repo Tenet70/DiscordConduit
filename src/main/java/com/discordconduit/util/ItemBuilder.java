@@ -1,4 +1,4 @@
-package com.cordspan.util;
+package com.discordconduit.util;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;

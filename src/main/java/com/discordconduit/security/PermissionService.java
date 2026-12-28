@@ -1,6 +1,6 @@
-package com.cordspan.security;
+package com.discordconduit.security;
 
-import com.cordspan.config.BridgeConfig;
+import com.discordconduit.config.BridgeConfig;
 import net.dv8tion.jda.api.Permission;
 import net.dv8tion.jda.api.entities.Member;
 import net.dv8tion.jda.api.entities.Role;

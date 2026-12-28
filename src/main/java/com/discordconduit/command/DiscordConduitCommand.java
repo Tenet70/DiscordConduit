@@ -1,9 +1,9 @@
-package com.cordspan.command;
+package com.discordconduit.command;
 
-import com.cordspan.config.BridgeConfig;
-import com.cordspan.discord.DiscordBotManager;
-import com.cordspan.gui.GuiManager;
-import com.cordspan.util.MsgUtil;
+import com.discordconduit.config.BridgeConfig;
+import com.discordconduit.discord.DiscordBotManager;
+import com.discordconduit.gui.GuiManager;
+import com.discordconduit.util.MsgUtil;
 import org.bukkit.ChatColor;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -14,15 +14,15 @@ import org.bukkit.entity.Player;
 import java.util.List;
 
 /**
- * Handles /cordspan (GUI opener and admin subcommands).
+ * Handles /discordconduit (GUI opener and admin subcommands).
  */
-public class CordSpanCommand implements CommandExecutor, TabCompleter {
+public class DiscordConduitCommand implements CommandExecutor, TabCompleter {
 
     private final BridgeConfig config;
     private final DiscordBotManager bot;
     private final GuiManager gui;
 
-    public CordSpanCommand(BridgeConfig config, DiscordBotManager bot, GuiManager gui) {
+    public DiscordConduitCommand(BridgeConfig config, DiscordBotManager bot, GuiManager gui) {
         this.config = config;
         this.bot = bot;
         this.gui = gui;
@@ -53,7 +53,7 @@ public class CordSpanCommand implements CommandExecutor, TabCompleter {
                         + ChatColor.GRAY + " | Status: " + ChatColor.WHITE + bot.getStatusText()
                         + ChatColor.GRAY + " | Ping: " + ChatColor.WHITE + bot.getGatewayPing() + "ms");
             }
-            default -> MsgUtil.send(sender, ChatColor.YELLOW + "Usage: /cordspan [reload|reconnect|status]");
+            default -> MsgUtil.send(sender, ChatColor.YELLOW + "Usage: /discordconduit [reload|reconnect|status]");
         }
         return true;
     }

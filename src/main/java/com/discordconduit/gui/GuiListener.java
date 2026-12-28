@@ -1,9 +1,9 @@
-package com.cordspan.gui;
+package com.discordconduit.gui;
 
-import com.cordspan.CordSpanPlugin;
-import com.cordspan.config.BridgeConfig;
-import com.cordspan.discord.DiscordBotManager;
-import com.cordspan.util.MsgUtil;
+import com.discordconduit.DiscordConduitPlugin;
+import com.discordconduit.config.BridgeConfig;
+import com.discordconduit.discord.DiscordBotManager;
+import com.discordconduit.util.MsgUtil;
 import net.dv8tion.jda.api.entities.Guild;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
@@ -14,18 +14,18 @@ import org.bukkit.event.inventory.ClickType;
 import org.bukkit.event.inventory.InventoryClickEvent;
 
 /**
- * Handles clicks inside the CordSpan in-game setup GUIs.
+ * Handles clicks inside the DiscordConduit in-game setup GUIs.
  */
 public class GuiListener implements Listener {
 
-    private final CordSpanPlugin plugin;
+    private final DiscordConduitPlugin plugin;
     private final BridgeConfig config;
     private final DiscordBotManager bot;
     private final GuiManager gui;
     private final ChatPromptListener prompts;
 
     public GuiListener(
-            CordSpanPlugin plugin,
+            DiscordConduitPlugin plugin,
             BridgeConfig config,
             DiscordBotManager bot,
             GuiManager gui,
@@ -206,7 +206,7 @@ public class GuiListener implements Listener {
     private void handleTools(Player player, int slot) {
         switch (slot) {
             case 10 -> {
-                bot.sendChatMessage("Test message from **" + player.getName() + "** via CordSpan GUI!");
+                bot.sendChatMessage("Test message from **" + player.getName() + "** via DiscordConduit GUI!");
                 MsgUtil.send(player, ChatColor.GREEN + "Sent test message to Discord chat channel.");
             }
             case 12 -> {

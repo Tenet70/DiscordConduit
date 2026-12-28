@@ -1,5 +1,5 @@
-# CordSpan Configuration
-# Tip: You can configure almost everything in-game using /cordspan
+# DiscordConduit Configuration
+# Tip: You can configure almost everything in-game using /discordconduit
 
 bot:
   token: ""

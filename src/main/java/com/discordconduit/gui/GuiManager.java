@@ -1,8 +1,8 @@
-package com.cordspan.gui;
+package com.discordconduit.gui;
 
-import com.cordspan.config.BridgeConfig;
-import com.cordspan.discord.DiscordBotManager;
-import com.cordspan.util.ItemBuilder;
+import com.discordconduit.config.BridgeConfig;
+import com.discordconduit.discord.DiscordBotManager;
+import com.discordconduit.util.ItemBuilder;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
@@ -39,7 +39,7 @@ public class GuiManager {
 
     public void openMain(Player player) {
         BridgeGuiHolder holder = new BridgeGuiHolder(BridgeGuiHolder.Page.MAIN);
-        Inventory inv = Bukkit.createInventory(holder, 27, ChatColor.DARK_AQUA + "CordSpan Setup");
+        Inventory inv = Bukkit.createInventory(holder, 27, ChatColor.DARK_AQUA + "DiscordConduit Setup");
         holder.setInventory(inv);
         fillGlass(inv);
 

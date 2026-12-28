@@ -1,22 +1,22 @@
-package com.cordspan;
+package com.discordconduit;
 
-import com.cordspan.command.CordSpanCommand;
-import com.cordspan.command.LinkCommand;
-import com.cordspan.config.BridgeConfig;
-import com.cordspan.discord.DiscordBotManager;
-import com.cordspan.gui.ChatPromptListener;
-import com.cordspan.gui.GuiListener;
-import com.cordspan.gui.GuiManager;
-import com.cordspan.link.LinkManager;
-import com.cordspan.listener.MinecraftEventListener;
-import com.cordspan.security.PermissionService;
+import com.discordconduit.command.DiscordConduitCommand;
+import com.discordconduit.command.LinkCommand;
+import com.discordconduit.config.BridgeConfig;
+import com.discordconduit.discord.DiscordBotManager;
+import com.discordconduit.gui.ChatPromptListener;
+import com.discordconduit.gui.GuiListener;
+import com.discordconduit.gui.GuiManager;
+import com.discordconduit.link.LinkManager;
+import com.discordconduit.listener.MinecraftEventListener;
+import com.discordconduit.security.PermissionService;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
 /**
- * Main entrypoint for the standalone CordSpan plugin.
+ * Main entrypoint for the standalone DiscordConduit plugin.
  */
-public class CordSpanPlugin extends JavaPlugin {
+public class DiscordConduitPlugin extends JavaPlugin {
 
     private DiscordBotManager botManager;
 
@@ -35,17 +35,17 @@ public class CordSpanPlugin extends JavaPlugin {
         pm.registerEvents(new GuiListener(this, config, botManager, guiManager, promptListener), this);
         pm.registerEvents(new MinecraftEventListener(config, botManager, promptListener), this);
 
-        CordSpanCommand mainCmd = new CordSpanCommand(config, botManager, guiManager);
-        if (getCommand("cordspan") != null) {
-            getCommand("cordspan").setExecutor(mainCmd);
-            getCommand("cordspan").setTabCompleter(mainCmd);
+        DiscordConduitCommand mainCmd = new DiscordConduitCommand(config, botManager, guiManager);
+        if (getCommand("discordconduit") != null) {
+            getCommand("discordconduit").setExecutor(mainCmd);
+            getCommand("discordconduit").setTabCompleter(mainCmd);
         }
         if (getCommand("link") != null) {
             getCommand("link").setExecutor(new LinkCommand(linkManager));
         }
 
         botManager.connect();
-        getLogger().info("CordSpan enabled!");
+        getLogger().info("DiscordConduit enabled!");
     }
 
     @Override
@@ -53,6 +53,6 @@ public class CordSpanPlugin extends JavaPlugin {
         if (botManager != null) {
             botManager.shutdown();
         }
-        getLogger().info("CordSpan disabled.");
+        getLogger().info("DiscordConduit disabled.");
     }
 }

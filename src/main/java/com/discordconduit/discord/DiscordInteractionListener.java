@@ -1,7 +1,7 @@
-package com.cordspan.discord;
+package com.discordconduit.discord;
 
-import com.cordspan.CordSpanPlugin;
-import com.cordspan.security.PermissionService;
+import com.discordconduit.DiscordConduitPlugin;
+import com.discordconduit.security.PermissionService;
 import net.dv8tion.jda.api.EmbedBuilder;
 import net.dv8tion.jda.api.entities.Member;
 import net.dv8tion.jda.api.events.interaction.ModalInteractionEvent;
@@ -29,12 +29,12 @@ import java.util.UUID;
  */
 public class DiscordInteractionListener extends ListenerAdapter {
 
-    private final CordSpanPlugin plugin;
+    private final DiscordConduitPlugin plugin;
     private final DiscordBotManager bot;
     private final PermissionService permissions;
 
     public DiscordInteractionListener(
-            CordSpanPlugin plugin,
+            DiscordConduitPlugin plugin,
             DiscordBotManager bot,
             PermissionService permissions
     ) {

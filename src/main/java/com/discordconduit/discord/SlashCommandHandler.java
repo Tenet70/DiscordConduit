@@ -1,9 +1,9 @@
-package com.cordspan.discord;
+package com.discordconduit.discord;
 
-import com.cordspan.CordSpanPlugin;
-import com.cordspan.config.BridgeConfig;
-import com.cordspan.link.LinkManager;
-import com.cordspan.security.PermissionService;
+import com.discordconduit.DiscordConduitPlugin;
+import com.discordconduit.config.BridgeConfig;
+import com.discordconduit.link.LinkManager;
+import com.discordconduit.security.PermissionService;
 import net.dv8tion.jda.api.EmbedBuilder;
 import net.dv8tion.jda.api.entities.Member;
 import net.dv8tion.jda.api.events.interaction.command.SlashCommandInteractionEvent;
@@ -30,14 +30,14 @@ import java.util.Locale;
  */
 public class SlashCommandHandler extends ListenerAdapter {
 
-    private final CordSpanPlugin plugin;
+    private final DiscordConduitPlugin plugin;
     private final DiscordBotManager bot;
     private final BridgeConfig config;
     private final PermissionService permissions;
     private final LinkManager linkManager;
 
     public SlashCommandHandler(
-            CordSpanPlugin plugin,
+            DiscordConduitPlugin plugin,
             DiscordBotManager bot,
             BridgeConfig config,
             PermissionService permissions,

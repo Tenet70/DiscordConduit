@@ -1,9 +1,9 @@
-package com.cordspan.discord;
+package com.discordconduit.discord;
 
-import com.cordspan.CordSpanPlugin;
-import com.cordspan.config.BridgeConfig;
-import com.cordspan.link.LinkManager;
-import com.cordspan.security.PermissionService;
+import com.discordconduit.DiscordConduitPlugin;
+import com.discordconduit.config.BridgeConfig;
+import com.discordconduit.link.LinkManager;
+import com.discordconduit.security.PermissionService;
 import net.dv8tion.jda.api.EmbedBuilder;
 import net.dv8tion.jda.api.JDA;
 import net.dv8tion.jda.api.JDABuilder;
@@ -43,7 +43,7 @@ import java.util.concurrent.TimeUnit;
  */
 public class DiscordBotManager extends ListenerAdapter {
 
-    private final CordSpanPlugin plugin;
+    private final DiscordConduitPlugin plugin;
     private final BridgeConfig config;
     private final PermissionService permissions;
     private final LinkManager linkManager;
@@ -57,7 +57,7 @@ public class DiscordBotManager extends ListenerAdapter {
     private boolean appenderAttached = false;
 
     public DiscordBotManager(
-            CordSpanPlugin plugin,
+            DiscordConduitPlugin plugin,
             BridgeConfig config,
             PermissionService permissions,
             LinkManager linkManager
@@ -75,7 +75,7 @@ public class DiscordBotManager extends ListenerAdapter {
         String token = config.getToken();
         if (token.isEmpty()) {
             lastError = "Bot token is not configured.";
-            plugin.getLogger().info("Discord bot token not set. Use /cordspan in-game to configure.");
+            plugin.getLogger().info("Discord bot token not set. Use /discordconduit in-game to configure.");
             return;
         }
 
@@ -297,7 +297,7 @@ public class DiscordBotManager extends ListenerAdapter {
                 .addField("Memory", usedMb + " MB / " + maxMb + " MB", true)
                 .addField("Worlds", String.valueOf(Bukkit.getWorlds().size()), true)
                 .addField("Uptime", formatDuration(uptimeSec), true)
-                .setFooter("CordSpan • " + Bukkit.getVersion())
+                .setFooter("DiscordConduit • " + Bukkit.getVersion())
                 .setTimestamp(Instant.now())
                 .build();
     }
@@ -388,7 +388,7 @@ public class DiscordBotManager extends ListenerAdapter {
 
     private void startConsoleFlusher() {
         consoleExecutor = Executors.newSingleThreadScheduledExecutor(r -> {
-            Thread t = new Thread(r, "CordSpan-ConsoleFlush");
+            Thread t = new Thread(r, "DiscordConduit-ConsoleFlush");
             t.setDaemon(true);
             return t;
         });

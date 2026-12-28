@@ -3,7 +3,7 @@ plugins {
     id("com.gradleup.shadow") version "8.3.5"
 }
 
-group = "com.cordspan"
+group = "com.discordconduit"
 version = "1.0.0"
 
 repositories {
@@ -47,18 +47,18 @@ tasks {
     }
 
     shadowJar {
-        archiveBaseName.set("CordSpan")
+        archiveBaseName.set("DiscordConduit")
         archiveVersion.set(project.version.toString())
         archiveClassifier.set("")
 
-        relocate("net.dv8tion.jda", "com.cordspan.libs.jda")
-        relocate("okhttp3", "com.cordspan.libs.okhttp3")
-        relocate("okio", "com.cordspan.libs.okio")
-        relocate("com.neovisionaries.ws", "com.cordspan.libs.ws")
-        relocate("com.fasterxml.jackson", "com.cordspan.libs.jackson")
-        relocate("gnu.trove", "com.cordspan.libs.trove")
-        relocate("org.apache.commons.collections4", "com.cordspan.libs.collections4")
-        relocate("kotlin", "com.cordspan.libs.kotlin")
+        relocate("net.dv8tion.jda", "com.discordconduit.libs.jda")
+        relocate("okhttp3", "com.discordconduit.libs.okhttp3")
+        relocate("okio", "com.discordconduit.libs.okio")
+        relocate("com.neovisionaries.ws", "com.discordconduit.libs.ws")
+        relocate("com.fasterxml.jackson", "com.discordconduit.libs.jackson")
+        relocate("gnu.trove", "com.discordconduit.libs.trove")
+        relocate("org.apache.commons.collections4", "com.discordconduit.libs.collections4")
+        relocate("kotlin", "com.discordconduit.libs.kotlin")
     }
 
     build {

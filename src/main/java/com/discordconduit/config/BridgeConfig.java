@@ -1,4 +1,4 @@
-package com.cordspan.config;
+package com.discordconduit.config;
 
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Typed configuration manager for CordSpan.
+ * Typed configuration manager for DiscordConduit.
  */
 public class BridgeConfig {
 

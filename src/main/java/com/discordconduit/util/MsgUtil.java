@@ -1,4 +1,4 @@
-package com.cordspan.util;
+package com.discordconduit.util;
 
 import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;
@@ -8,7 +8,7 @@ import org.bukkit.command.CommandSender;
  */
 public final class MsgUtil {
 
-    public static final String PREFIX = ChatColor.DARK_AQUA + "[CordSpan] " + ChatColor.RESET;
+    public static final String PREFIX = ChatColor.DARK_AQUA + "[DiscordConduit] " + ChatColor.RESET;
 
     private MsgUtil() {}
 

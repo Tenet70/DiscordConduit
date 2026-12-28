@@ -1,7 +1,7 @@
-package com.cordspan.discord;
+package com.discordconduit.discord;
 
-import com.cordspan.config.BridgeConfig;
-import com.cordspan.security.PermissionService;
+import com.discordconduit.config.BridgeConfig;
+import com.discordconduit.security.PermissionService;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.core.LogEvent;
 import org.apache.logging.log4j.core.appender.AbstractAppender;
@@ -30,7 +30,7 @@ public class ConsoleAppender extends AbstractAppender {
     private final Queue<String> queue = new ConcurrentLinkedQueue<>();
 
     public ConsoleAppender(BridgeConfig config, PermissionService permissions) {
-        super("CordSpanConsole", null, null, true, Property.EMPTY_ARRAY);
+        super("DiscordConduitConsole", null, null, true, Property.EMPTY_ARRAY);
         this.config = config;
         this.permissions = permissions;
     }

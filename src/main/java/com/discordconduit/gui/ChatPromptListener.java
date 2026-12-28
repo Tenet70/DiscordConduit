@@ -1,9 +1,9 @@
-package com.cordspan.gui;
+package com.discordconduit.gui;
 
-import com.cordspan.CordSpanPlugin;
-import com.cordspan.config.BridgeConfig;
-import com.cordspan.discord.DiscordBotManager;
-import com.cordspan.util.MsgUtil;
+import com.discordconduit.DiscordConduitPlugin;
+import com.discordconduit.config.BridgeConfig;
+import com.discordconduit.discord.DiscordBotManager;
+import com.discordconduit.util.MsgUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
@@ -38,14 +38,14 @@ public class ChatPromptListener implements Listener {
 
     private record PromptSession(PromptType type, BridgeGuiHolder.Page returnPage) {}
 
-    private final CordSpanPlugin plugin;
+    private final DiscordConduitPlugin plugin;
     private final BridgeConfig config;
     private final DiscordBotManager bot;
     private final GuiManager gui;
     private final Map<UUID, PromptSession> sessions = new ConcurrentHashMap<>();
 
     public ChatPromptListener(
-            CordSpanPlugin plugin,
+            DiscordConduitPlugin plugin,
             BridgeConfig config,
             DiscordBotManager bot,
             GuiManager gui
