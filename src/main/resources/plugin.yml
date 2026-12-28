@@ -1,0 +1,26 @@
+name: CordSpan
+version: '${version}'
+main: com.cordspan.CordSpanPlugin
+api-version: '1.21'
+description: Full-featured Spigot/Paper Discord bridge with live console, slash commands, interactive UI, and in-game GUI setup.
+authors:
+  - CordSpan
+
+commands:
+  cordspan:
+    description: Open the CordSpan GUI setup menu or manage the bridge.
+    aliases: [cs, db, discordbridge]
+    permission: cordspan.admin
+    usage: /cordspan [reload|reconnect|status]
+  link:
+    description: Link your Minecraft account to your Discord account.
+    permission: cordspan.link
+    usage: /link
+
+permissions:
+  cordspan.admin:
+    description: Access to the CordSpan setup GUI and admin commands.
+    default: op
+  cordspan.link:
+    description: Allow linking Minecraft account to Discord.
+    default: true

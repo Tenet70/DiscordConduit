@@ -1,0 +1,49 @@
+# CordSpan Configuration
+# Tip: You can configure almost everything in-game using /cordspan
+
+bot:
+  token: ""
+  guild-id: ""
+  activity: "Minecraft Server"
+
+channels:
+  console: ""
+  chat: ""
+  alerts: ""
+  status: ""
+  status-message-id: ""
+
+features:
+  console-enabled: true
+  chat-enabled: true
+  join-quit-embeds: true
+  death-embeds: true
+  advancement-embeds: true
+  server-lifecycle-embeds: true
+  live-status-embed: true
+  redact-ips: true
+  confirm-destructive: true
+  require-role-for-console: true
+
+console:
+  batch-interval-ms: 1500
+  min-level: "INFO"
+  ignored-patterns:
+    - "Can't keep up!"
+    - "Fetching packet"
+
+permissions:
+  admin-role-ids: []
+  mod-role-ids: []
+  helper-role-ids: []
+  destructive-commands:
+    - "stop"
+    - "restart"
+    - "op"
+    - "deop"
+    - "ban-ip"
+    - "pardon-ip"
+    - "whitelist off"
+    - "lp"
+    - "luckperms"
+    - "save-all"
